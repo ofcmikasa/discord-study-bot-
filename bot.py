@@ -74,8 +74,6 @@ ALLOWED_USER_ID_RAW = (os.getenv("ALLOWED_USER_ID") or "").strip()
 GUILD_ID_RAW = (os.getenv("GUILD_ID") or "").strip()
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 GEMINI_MODEL = (os.getenv("GEMINI_MODEL") or "gemini-2.5-flash").strip()
-RECAP_WEBHOOK_NAME = (os.getenv("RECAP_WEBHOOK_NAME") or "").strip()
-RECAP_WEBHOOK_AVATAR = (os.getenv("RECAP_WEBHOOK_AVATAR") or "").strip()
 
 missing_env = [
     name
@@ -206,7 +204,7 @@ class KeepAliveHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.end_headers()
 
-    def do_GET(self) -> None:
+    def do_HEAD(self) -> None:
         self.send_response(200)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.end_headers()
